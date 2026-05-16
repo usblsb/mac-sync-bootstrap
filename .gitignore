@@ -1,0 +1,4 @@
+.DS_Store
+*.log
+Brewfile
+appstore_apps.txt
