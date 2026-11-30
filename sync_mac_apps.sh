@@ -13,14 +13,12 @@ mkdir -p "$(dirname "$LOGFILE")"
 
 exec > >(tee -a "$LOGFILE") 2>&1
 
-if [ -f "$LOCKFILE" ]; then
+if ! ( set -o noclobber; : > "$LOCKFILE" ) 2>/dev/null; then
   echo "ERROR: Another sync process is already running."
   exit 1
 fi
 
 trap 'rm -f "$LOCKFILE"' EXIT
-
-touch "$LOCKFILE"
 
 load_brew_env() {
   if command -v brew >/dev/null 2>&1; then

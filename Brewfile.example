@@ -1,0 +1,25 @@
+# Ejemplo de formato para `brew bundle`.
+#
+# Este fichero es solo de referencia: el `Brewfile` real de trabajo
+# se genera automáticamente con:
+#
+#   ~/sync_mac_apps.sh export
+#
+# Formato esperado por `brew bundle`:
+
+# Taps de terceros
+tap "homebrew/cask"
+tap "homebrew/cask-fonts"
+
+# Fórmulas de Homebrew (herramientas CLI)
+brew "git"
+brew "wget"
+brew "jq"
+
+# Casks de Homebrew (aplicaciones gráficas)
+cask "firefox"
+cask "visual-studio-code"
+cask "iterm2"
+
+# Aplicaciones de Mac App Store (vía mas): nombre, id
+mas "Xcode", id: 497799835
